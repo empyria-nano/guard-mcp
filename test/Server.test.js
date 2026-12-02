@@ -42,6 +42,42 @@ describe('createMcpServer', () => {
 		expect(tools[0].inputSchema.required).toEqual(['city', 'days'])
 	})
 
+	test('passes an action’s annotations to clients; an action without them has none', async () => {
+		const Cards = {
+			name: 'Cards',
+			actions: {
+				list: {
+					description: 'The cards',
+					annotations: { readOnlyHint: true, openWorldHint: false },
+					handler: async () => [],
+				},
+				archive: {
+					description: 'Archives a card',
+					annotations: {
+						readOnlyHint: false,
+						destructiveHint: true,
+						idempotentHint: true,
+					},
+					params: { id: string() },
+					handler: async () => 'ok',
+				},
+				plain: { handler: async () => 'ok' },
+			},
+		}
+		const { client } = await connected([Cards])
+		const tools = Object.fromEntries((await client.listTools()).tools.map((t) => [t.name, t]))
+		expect(tools['Cards.list'].annotations).toEqual({
+			readOnlyHint: true,
+			openWorldHint: false,
+		})
+		expect(tools['Cards.archive'].annotations).toEqual({
+			readOnlyHint: false,
+			destructiveHint: true,
+			idempotentHint: true,
+		})
+		expect(tools['Cards.plain'].annotations).toBeUndefined()
+	})
+
 	test('applies schema defaults and returns the handler result as JSON text', async () => {
 		const WeatherService = {
 			name: 'Weather',

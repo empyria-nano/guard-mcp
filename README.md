@@ -59,6 +59,12 @@ value can be a string, any JSON-serializable value, or an already MCP-shaped
 `{ content: [...] }` result; thrown errors are also reported back as tool-call errors
 automatically.
 
+An action may also carry MCP tool `annotations`, passed to clients as they are:
+`{ readOnlyHint, destructiveHint, idempotentHint, openWorldHint, title }`. They say what the tool does
+to the world, so a client can run a read-only tool at once and ask a person before one that
+changes something, e.g. `annotations: { readOnlyHint: true }` on a lookup. They are hints for the
+client, not a guarantee: the server still enforces its own rules. An action without them has none.
+
 `createMcpServer` only builds and registers — connecting to a transport (stdio, HTTP, ...) is
 up to you. For stdio, see `@modelcontextprotocol/server/stdio`'s `StdioServerTransport`/
 `serveStdio`. For HTTP, this package has its own helper:
