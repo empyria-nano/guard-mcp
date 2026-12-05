@@ -1,6 +1,6 @@
 {
 	"name": "@empyria/mcp",
-	"version": "0.1.31",
+	"version": "0.1.32",
 	"description": "MCP (Model Context Protocol) helpers for the Empyria nanoservice framework",
 	"license": "MIT",
 	"author": "Imre Fazekas <imre.fazekas@icloud.com>",
@@ -24,8 +24,8 @@
 		"test:watch": "bun test --watch"
 	},
 	"dependencies": {
-		"@empyria/classification": "0.1.16",
-		"@empyria/common": "0.3.20",
+		"@empyria/classification": "0.1.20",
+		"@empyria/common": "0.3.21",
 		"@modelcontextprotocol/client": "2.4.0",
 		"@modelcontextprotocol/server": "2.4.0"
 	},
